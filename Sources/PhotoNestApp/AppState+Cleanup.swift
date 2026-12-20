@@ -118,7 +118,6 @@ extension AppState {
         cleanupThresholds = clamped
         CleanupPreferences.save(clamped)
         let similarityOpen = organizeTab == .similarity
-        let mode = similarityMode
         cancelBurstDetection()
         cancelDuplicateDetection()
         burstGroups = []
@@ -127,11 +126,8 @@ extension AppState {
         duplicateSignature = nil
         if similarAssetIDs != nil { clearSimilar() } else { invalidateVisible() }
         guard !isScanning, !isAnalyzing, similarityOpen else { return }
-        if mode == .burst {
-            startBurstDetection()
-        } else {
-            startDuplicateDetection()
-        }
+        startBurstDetection()
+        startDuplicateDetection()
     }
 
     // MARK: - 连拍选优

@@ -736,14 +736,18 @@ func checkDuplicateDHashComputation() throws {
 }
 
 func checkCleanupThresholdsClampAndPresets() throws {
-    try require(CleanupThresholds.standard.duplicateHamming == 4,
-                "推荐默认 dHash 阈值应为更保守的 4")
-    try require(CleanupThresholds.standard.burstFeatureDistance == 0.40,
-                "推荐默认连拍距离应为 0.40")
+    try require(CleanupThresholds.standard.duplicateHamming == 3,
+                "推荐默认 dHash 阈值应为更保守的 3")
+    try require(CleanupThresholds.standard.burstFeatureDistance == 0.30,
+                "推荐默认连拍距离应为 0.30")
+    try require(CleanupThresholds.standard.duplicateFeatureDistance == 0.12,
+                "推荐默认重复相似特征距离应为 0.12，避免把同场景不同照片并组")
+    try require(CleanupThresholds().matches(.standard), "默认初始化应与 standard 一致")
     try require(CleanupThresholds.relaxed.duplicateHamming == 6
                 && CleanupThresholds.relaxed.duplicateGrayLimit == 24
-                && CleanupThresholds.relaxed.burstFeatureDistance == 0.45,
-                "宽松预设应保持早期默认值")
+                && CleanupThresholds.relaxed.burstFeatureDistance == 0.45
+                && CleanupThresholds.relaxed.duplicateFeatureDistance == 0.25,
+                "宽松预设数值不对")
 
     let clamped = CleanupThresholds(burstFeatureDistance: 0.99,
                                     duplicateHamming: 99,
@@ -752,8 +756,8 @@ func checkCleanupThresholdsClampAndPresets() throws {
                                     similarSearchDistance: 1).clamped()
     try require(clamped.burstFeatureDistance == 0.60, "连拍距离应钳到上限 0.60")
     try require(clamped.duplicateHamming == 12, "汉明阈值应钳到上限 12")
-    try require(clamped.duplicateGrayLimit == 4, "灰度容差应钳到下限 4")
-    try require(clamped.duplicateFeatureDistance == 0.20, "特征距离应钳到下限 0.20")
+    try require(clamped.duplicateGrayLimit == 2, "灰度容差应钳到下限 2")
+    try require(clamped.duplicateFeatureDistance == 0.02, "特征距离应钳到下限 0.02")
     try require(clamped.similarSearchDistance == 0.60, "相似搜索距离应钳到上限 0.60")
     try require(CleanupThresholds.standard.matches(CleanupThresholds.standard), "同一阈值应匹配")
     try require(!CleanupThresholds.standard.matches(.relaxed), "严格与宽松不应匹配")

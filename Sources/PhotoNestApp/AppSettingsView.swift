@@ -65,7 +65,7 @@ private struct CleanupSettingsContent: View {
                          subtitle: "按拍摄时间聚簇后，用系统整图特征距离判断是不是同一个场景。") {
                         thresholdRow(title: "连拍画面距离",
                                      value: String(format: "%.2f", draft.burstFeatureDistance),
-                                     hint: "同场景样片约 0.29–0.45，不同场景 0.53 以上；推荐 0.40，数值越小越严格。",
+                                     hint: "实测真实库同场景不同照片常在 0.16 以上，误判风险高；推荐 0.30，数值越小越严格。",
                                      binding: burstBinding,
                                      range: CleanupThresholds.burstRange,
                                      step: 0.01)
@@ -75,19 +75,19 @@ private struct CleanupSettingsContent: View {
                         VStack(alignment: .leading, spacing: 12) {
                             thresholdRow(title: "画面指纹差异（dHash）",
                                          value: "\(draft.duplicateHamming) / 64 位",
-                                         hint: "64 位感知指纹里允许不同的位数；0 表示必须完全一致，推荐 4。",
+                                         hint: "64 位感知指纹里允许不同的位数；0 表示必须完全一致，推荐 3。",
                                          binding: hammingBinding,
                                          range: Double(CleanupThresholds.hammingRange.lowerBound)...Double(CleanupThresholds.hammingRange.upperBound),
                                          step: 1)
                             thresholdRow(title: "灰度复核容差",
                                          value: "\(Int(draft.duplicateGrayLimit.rounded())) / 255",
-                                         hint: "16×16 灰度缩略图的平均绝对差上限，用来复核指纹命中、挡住版式相似的误判；推荐 16。",
+                                         hint: "16×16 灰度缩略图的平均绝对差上限，用来复核指纹命中、挡住版式相似的误判；推荐 12。",
                                          binding: grayBinding,
                                          range: CleanupThresholds.grayRange,
                                          step: 1)
                             thresholdRow(title: "相似特征距离",
                                          value: String(format: "%.2f", draft.duplicateFeatureDistance),
-                                         hint: "第三层整图特征距离上限（需要先建立相似索引）；推荐 0.38。",
+                                         hint: "第三层整图特征距离上限（需要先建立相似索引）；推荐 0.12，实测同场景不同照片多在 0.16 以上，放大会混入不相干照片。",
                                          binding: featureBinding,
                                          range: CleanupThresholds.featureRange,
                                          step: 0.01)
@@ -97,7 +97,7 @@ private struct CleanupSettingsContent: View {
                          subtitle: "检查器里的「查找相似」按整图特征找相近照片时使用的距离上限。") {
                         thresholdRow(title: "相似照片距离",
                                      value: String(format: "%.2f", draft.similarSearchDistance),
-                                     hint: "同场景样片约 0.29–0.45，不同场景 0.53 以上；推荐 0.45。",
+                                     hint: "实测随机不相关照片距离多在 0.40 以上；推荐 0.30，数值越小越严格。",
                                      binding: similarBinding,
                                      range: CleanupThresholds.similarRange,
                                      step: 0.01)

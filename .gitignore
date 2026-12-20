@@ -1,0 +1,7 @@
+.build/
+.swiftpm/
+dist/
+.trae-html-share-packages/
+.DS_Store
+*.xcuserstate
+xcuserdata/

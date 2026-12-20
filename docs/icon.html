@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhotoNest · 图标方案</title>
+<style>
+  :root{
+    --bg:#07080C;
+    --panel:#10131B;
+    --line:#1E2331;
+    --text:#E7E9F0;
+    --muted:#98A0B4;
+    --gold:#FFC93C;
+    --indigo:#FF4D6D;
+    --star:#FFE66D;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;padding:56px 28px 120px;
+    background:radial-gradient(1200px 600px at 15% -10%,#141A33 0%,transparent 60%),var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1100px;margin:0 auto}
+  header{margin-bottom:56px}
+  .eyebrow{font-size:12px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin:0 0 14px}
+  h1{font-size:36px;line-height:1.2;letter-spacing:-.02em;margin:0 0 16px;font-weight:650}
+  .lead{color:var(--muted);font-size:15px;line-height:1.8;margin:0;max-width:760px}
+  h2{font-size:20px;margin:0 0 6px;letter-spacing:-.01em;font-weight:600}
+  .sub{color:var(--muted);font-size:13.5px;line-height:1.75;margin:0 0 22px}
+  section{margin-top:64px}
+
+  /* hero */
+  .hero{
+    display:grid;grid-template-columns:320px 1fr;gap:52px;align-items:center;
+    background:linear-gradient(160deg,#111527 0%,#0B0E16 100%);
+    border:1px solid var(--line);border-radius:28px;padding:40px;
+  }
+  .hero .icon-wrap{width:280px;filter:drop-shadow(0 34px 54px rgba(0,0,0,.6))}
+  .hero svg{width:100%;height:auto;display:block;border-radius:24%}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+  .chip{font-size:12.5px;color:#C9D0E4;border:1px solid #2A3146;background:#161B28;border-radius:999px;padding:6px 12px}
+  .hero h2{font-size:26px;margin-bottom:10px}
+  .hero p{color:var(--muted);font-size:14.5px;line-height:1.85;margin:0 0 24px;max-width:480px}
+  .swatches{display:flex;gap:14px;flex-wrap:wrap}
+  .sw{width:104px}
+  .sw i{display:block;height:56px;border-radius:12px;border:1px solid rgba(255,255,255,.09);margin-bottom:8px}
+  .sw b{display:block;font-size:12px;font-weight:600}
+  .sw span{display:block;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:2px}
+
+  /* concepts */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:26px 26px 24px;
+    display:flex;flex-direction:column;
+  }
+  .card .stage{
+    height:210px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;
+  }
+  .card .stage svg{width:190px;height:auto;display:block;border-radius:24%;box-shadow:0 18px 34px rgba(0,0,0,.45)}
+  .card h3{font-size:16px;margin:0 0 8px;font-weight:600}
+  .card p{font-size:13.5px;line-height:1.8;color:var(--muted);margin:0 0 14px}
+  .card .note{font-size:12px;color:#7F879A;border-top:1px dashed #222839;padding-top:12px;margin-top:auto}
+  .badge{display:inline-block;font-size:11px;color:#1B1405;background:var(--gold);border-radius:999px;padding:3px 9px;margin-bottom:12px;font-weight:600}
+
+  /* size test */
+  .sizes{
+    display:flex;align-items:flex-end;gap:40px;flex-wrap:wrap;
+    background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:32px;
+  }
+  .sizes figure{margin:0;text-align:center}
+  .sizes .slot{margin-bottom:12px;height:132px;display:flex;align-items:flex-end;justify-content:center}
+  .sizes svg{display:block;border-radius:23%}
+  .sizes figcaption{font-size:11.5px;color:var(--muted);font-family:ui-monospace,Menlo,monospace}
+
+  /* rules */
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .rule{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+  .rule b{display:block;font-size:14px;margin-bottom:6px}
+  .rule span{font-size:13px;color:var(--muted);line-height:1.75}
+
+  pre{
+    background:#0C0F16;border:1px solid var(--line);border-radius:16px;padding:18px 20px;
+    overflow:auto;font-size:12.5px;line-height:1.75;color:#CDD4E6;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  pre .c{color:#6B7488}
+  .foot{margin-top:72px;color:#5F6879;font-size:12.5px;line-height:1.8}
+
+  @media (max-width:820px){
+    body{padding:32px 18px 80px}
+    h1{font-size:28px}
+    .hero{grid-template-columns:1fr;padding:28px;gap:32px}
+    .hero .icon-wrap{width:200px;margin:0 auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">PhotoNest · App Icon</p>
+    <h1>一只把照片收进巢里的 AI 管家</h1>
+    <p class="lead">名字里的 «Nest» 就是最好的图形线索：巢＝收纳，照片＝对象，星芒＝端侧 AI。图标只保留一个焦点剪影，保证在 Dock 的 32px 下也能一眼读出「照片被好好收起来了」。</p>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <div class="icon-wrap">
+      <svg viewBox="0 0 1024 1024" id="icon-a-hero" role="img" aria-label="PhotoNest 图标：照片落入金色巢中">
+        <defs>
+          <linearGradient id="a-bg" x1="0.12" y1="0" x2="0.8" y2="1">
+            <stop offset="0" stop-color="#FF4D6D"/>
+            <stop offset="0.55" stop-color="#FF7A3D"/>
+            <stop offset="1" stop-color="#FFC93C"/>
+          </linearGradient>
+          <radialGradient id="a-glow" cx="0.3" cy="0.1" r="0.9">
+            <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.20"/>
+            <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.03"/>
+            <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="a-sky" x1="0" y1="0" x2="0.25" y2="1">
+            <stop offset="0" stop-color="#FFE066"/>
+            <stop offset="0.5" stop-color="#FF8FA3"/>
+            <stop offset="1" stop-color="#8B5CF6"/>
+          </linearGradient>
+          <linearGradient id="a-nest" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FF7E8A"/>
+            <stop offset="0.45" stop-color="#C81E4A"/>
+            <stop offset="1" stop-color="#6E0B24"/>
+          </linearGradient>
+          <clipPath id="a-photo"><rect x="294" y="282" width="436" height="302" rx="28"/></clipPath>
+          <filter id="a-shadow" x="-40%" y="-40%" width="180%" height="200%">
+            <feDropShadow dx="0" dy="26" stdDeviation="30" flood-color="#7A1024" flood-opacity="0.45"/>
+          </filter>
+        </defs>
+
+        <rect width="1024" height="1024" rx="230" fill="url(#a-bg)"/>
+        <rect width="1024" height="1024" rx="230" fill="url(#a-glow)"/>
+
+        <!-- 巢：主弧 + 内弧 + 两侧枝梢 -->
+        <g fill="none" stroke="url(#a-nest)" stroke-linecap="round">
+          <path d="M168 596 C 290 792 734 792 856 596" stroke-width="60"/>
+          <path d="M204 666 C 316 808 708 808 820 666" stroke-width="32" opacity="0.7"/>
+          <path d="M138 552 C 198 516 260 532 304 578" stroke-width="30"/>
+          <path d="M886 552 C 826 516 764 532 720 578" stroke-width="30"/>
+        </g>
+
+        <!-- 照片卡 -->
+        <g filter="url(#a-shadow)" transform="rotate(-3 512 470)">
+          <rect x="260" y="240" width="504" height="380" rx="58" fill="#FFFFFF"/>
+          <rect x="294" y="282" width="436" height="302" rx="28" fill="url(#a-sky)"/>
+          <g clip-path="url(#a-photo)">
+            <circle cx="616" cy="370" r="46" fill="#FFF8E1" opacity="0.95"/>
+            <path d="M294 584 L404 448 L474 522 L560 414 L730 584 Z" fill="#23306E"/>
+            <path d="M294 584 L372 516 L466 584 Z" fill="#161C4A"/>
+          </g>
+        </g>
+
+        <!-- AI 星芒 -->
+        <path d="M838 116 C 848 168 870 190 922 200 C 870 210 848 232 838 284 C 828 232 806 210 754 200 C 806 190 828 168 838 116 Z" fill="#FFFFFF"/>
+        <path d="M838 158 C 844 188 856 200 886 206 C 856 212 844 224 838 254 C 832 224 820 212 790 206 C 820 200 832 188 838 158 Z" fill="#FFE66D" opacity="0.9"/>
+      </svg>
+    </div>
+
+    <div>
+      <div class="chips">
+        <span class="chip">端侧 AI</span>
+        <span class="chip">收纳 / 归档</span>
+        <span class="chip">本地不上传</span>
+      </div>
+      <h2>方案 A · 巢中照片</h2>
+      <p>照片落在绯红巢窝里，右上一点星芒表示 AI 正在看它。所有元素都压在一条水平线上，16px 时仍能读出「白色卡片 + 深色托底」的关系。</p>
+      <div class="swatches">
+        <div class="sw"><i style="background:linear-gradient(160deg,#FF4D6D,#FF7A3D,#FFC93C)"></i><b>多巴胺暖底</b><span>#FF4D6D → #FFC93C</span></div>
+        <div class="sw"><i style="background:linear-gradient(160deg,#FF7E8A,#C81E4A,#6E0B24)"></i><b>绯红巢</b><span>#FF7E8A → #6E0B24</span></div>
+        <div class="sw"><i style="background:linear-gradient(150deg,#FFE066,#FF8FA3,#8B5CF6)"></i><b>照片暖调</b><span>#FFE066 → #8B5CF6</span></div>
+        <div class="sw"><i style="background:#FFE66D"></i><b>星芒亮黄</b><span>#FFE66D</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 三案对比 ============ -->
+  <section>
+    <h2>两个备选方向</h2>
+    <p class="sub">沿用同一套底色与金色，只换构图逻辑。A 偏「被照顾好」，B 偏「成批整理」，C 偏「正在识别」。</p>
+
+    <div class="grid">
+
+      <!-- B -->
+      <div class="card">
+        <div class="stage">
+          <svg viewBox="0 0 1024 1024" role="img" aria-label="照片叠巢图标">
+            <defs>
+              <linearGradient id="b-bg" x1="0.12" y1="0" x2="0.8" y2="1">
+                <stop offset="0" stop-color="#FF4D6D"/>
+                <stop offset="0.55" stop-color="#FF7A3D"/>
+                <stop offset="1" stop-color="#FFC93C"/>
+              </linearGradient>
+              <linearGradient id="b-nest" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FF7E8A"/>
+                <stop offset="1" stop-color="#C81E4A"/>
+              </linearGradient>
+              <linearGradient id="b-sky" x1="0" y1="0" x2="0.3" y2="1">
+                <stop offset="0" stop-color="#FFE066"/>
+                <stop offset="1" stop-color="#8B5CF6"/>
+              </linearGradient>
+              <filter id="b-shadow" x="-40%" y="-40%" width="180%" height="200%">
+                <feDropShadow dx="0" dy="20" stdDeviation="26" flood-color="#7A1024" flood-opacity="0.4"/>
+              </filter>
+              <clipPath id="b-clip"><rect x="332" y="286" width="360" height="284" rx="30"/></clipPath>
+            </defs>
+
+            <rect width="1024" height="1024" rx="230" fill="url(#b-bg)"/>
+
+            <g fill="none" stroke="url(#b-nest)" stroke-linecap="round">
+              <path d="M166 606 C 292 788 732 788 858 606" stroke-width="44"/>
+              <path d="M206 678 C 316 804 708 804 818 678" stroke-width="24" opacity="0.75"/>
+            </g>
+
+            <g filter="url(#b-shadow)">
+              <g transform="rotate(-17 512 620)">
+                <rect x="300" y="252" width="424" height="352" rx="54" fill="#EEF2FF"/>
+                <rect x="332" y="286" width="360" height="284" rx="30" fill="#FFD9A0"/>
+              </g>
+              <g transform="rotate(17 512 620)">
+                <rect x="300" y="252" width="424" height="352" rx="54" fill="#FFFFFF"/>
+                <rect x="332" y="286" width="360" height="284" rx="30" fill="#FFB3C1"/>
+              </g>
+              <g>
+                <rect x="300" y="246" width="424" height="352" rx="54" fill="#FFFFFF"/>
+                <rect x="332" y="280" width="360" height="284" rx="30" fill="url(#b-sky)"/>
+                <g clip-path="url(#b-clip)">
+                  <circle cx="600" cy="360" r="34" fill="#FFF8E1" opacity="0.95"/>
+                  <path d="M332 564 L420 450 L480 514 L546 426 L692 564 Z" fill="#23306E"/>
+                </g>
+              </g>
+            </g>
+
+            <path d="M806 132 C 816 186 838 208 892 218 C 838 228 816 250 806 304 C 796 250 774 228 720 218 C 774 208 796 186 806 132 Z" fill="#FFFFFF"/>
+            <path d="M806 178 C 813 212 826 226 860 232 C 826 238 813 252 806 286 C 799 252 786 238 752 232 C 786 226 799 212 806 178 Z" fill="#FFE66D" opacity="0.9"/>
+          </svg>
+        </div>
+        <span class="badge">备选</span>
+        <h3>B · 照片叠巢</h3>
+        <p>三张卡片扇形叠放，表达「一批照片被收进同一个巢」。信息量更大，适合强调库管理能力。</p>
+        <div class="note">小尺寸：三张卡片的错位会糊成一个方块，32px 以下辨识度低于 A。</div>
+      </div>
+
+      <!-- C -->
+      <div class="card">
+        <div class="stage">
+          <svg viewBox="0 0 1024 1024" role="img" aria-label="AI 扫描图标">
+            <defs>
+              <linearGradient id="c-bg" x1="0.12" y1="0" x2="0.8" y2="1">
+                <stop offset="0" stop-color="#FF4D6D"/>
+                <stop offset="0.55" stop-color="#FF7A3D"/>
+                <stop offset="1" stop-color="#FFC93C"/>
+              </linearGradient>
+              <linearGradient id="c-nest" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FF7E8A"/>
+                <stop offset="1" stop-color="#C81E4A"/>
+              </linearGradient>
+              <linearGradient id="c-sky" x1="0" y1="0" x2="0.25" y2="1">
+                <stop offset="0" stop-color="#FFE066"/>
+                <stop offset="0.5" stop-color="#FF8FA3"/>
+                <stop offset="1" stop-color="#8B5CF6"/>
+              </linearGradient>
+              <linearGradient id="c-band" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#22D3EE" stop-opacity="0"/>
+                <stop offset="0.5" stop-color="#22D3EE" stop-opacity="0.95"/>
+                <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="c-glow" x="-40%" y="-120%" width="180%" height="340%">
+                <feGaussianBlur stdDeviation="16"/>
+              </filter>
+              <filter id="c-shadow" x="-40%" y="-40%" width="180%" height="200%">
+                <feDropShadow dx="0" dy="26" stdDeviation="30" flood-color="#7A1024" flood-opacity="0.45"/>
+              </filter>
+              <clipPath id="c-clip"><rect x="294" y="282" width="436" height="302" rx="28"/></clipPath>
+            </defs>
+
+            <rect width="1024" height="1024" rx="230" fill="url(#c-bg)"/>
+
+            <g fill="none" stroke="url(#c-nest)" stroke-linecap="round">
+              <path d="M178 606 C 296 782 728 782 846 606" stroke-width="46"/>
+              <path d="M214 672 C 322 800 702 800 810 672" stroke-width="26" opacity="0.75"/>
+              <path d="M148 562 C 204 532 256 544 296 584" stroke-width="24"/>
+              <path d="M876 562 C 820 532 768 544 728 584" stroke-width="24"/>
+            </g>
+
+            <g filter="url(#c-shadow)">
+              <rect x="260" y="240" width="504" height="380" rx="58" fill="#FFFFFF"/>
+              <rect x="294" y="282" width="436" height="302" rx="28" fill="url(#c-sky)"/>
+              <g clip-path="url(#c-clip)">
+                <circle cx="600" cy="368" r="40" fill="#FFF8E1" opacity="0.9"/>
+                <path d="M294 584 L392 462 L462 528 L548 424 L730 584 Z" fill="#23306E"/>
+                <rect x="294" y="392" width="436" height="96" fill="url(#c-band)" opacity="0.5" filter="url(#c-glow)"/>
+                <rect x="294" y="424" width="436" height="24" fill="url(#c-band)" opacity="0.95"/>
+                <rect x="294" y="432" width="436" height="6" fill="#D9FAFF"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <span class="badge">备选</span>
+        <h3>C · AI 扫描</h3>
+        <p>一道青色扫描带横过照片，直白地说「AI 正在读这张图」。AI 属性最强。</p>
+        <div class="note">小尺寸：扫描带太细会消失，16px 只剩一张普通照片卡。</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 尺寸验证 ============ -->
+  <section>
+    <h2>尺寸验证（方案 A）</h2>
+    <p class="sub">同一个 SVG 直接缩小，不重绘。重点看 32px 和 16px：白色卡片、金色巢、右上星点是否还成立。</p>
+    <div class="sizes">
+      <figure data-size="128"><div class="slot"></div><figcaption>128 px</figcaption></figure>
+      <figure data-size="64"><div class="slot"></div><figcaption>64 px</figcaption></figure>
+      <figure data-size="32"><div class="slot"></div><figcaption>32 px</figcaption></figure>
+      <figure data-size="16"><div class="slot"></div><figcaption>16 px</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============ 风格原则 ============ -->
+  <section>
+    <h2>风格约定</h2>
+    <p class="sub">按 macOS 原生 App 图标的路子走：圆角方片 + 一处主光 + 一个剪影，不做拟物、不写文字。</p>
+    <div class="rules">
+      <div class="rule"><b>圆角方片底座</b><span>1024 画布，圆角约 230，主体收在中间 80% 安全区内，四周留呼吸。</span></div>
+      <div class="rule"><b>一种材质，一个光源</b><span>左上柔光 + 底部深色收紧，只给照片卡加一层投影，不全图发光。</span></div>
+      <div class="rule"><b>三色以内说清楚</b><span>蜜桃橘底、绯红巢、白卡片。亮黄星芒只做点缀，面积不超过 2%。</span></div>
+      <div class="rule"><b>不写字母、不画细节</b><span>不在图标里放 PhotoNest 字样，也不画完整风景；山与太阳只是色块暗示。</span></div>
+      <div class="rule"><b>与「照片」App 拉开距离</b><span>系统照片是白底彩色转盘。我们用高饱和暖底 + 绯红，避免撞脸。</span></div>
+      <div class="rule"><b>缩放不变形</b><span>线宽按 1024 画布算，最细的巢线 ≥ 30，缩到 16px 仍是 0.4px 以上。</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 落地 ============ -->
+  <section>
+    <h2>装进 App</h2>
+    <p class="sub">确定方案后导出 1024⁴ PNG，转成 icns，再让打包脚本带上它。</p>
+<pre><span class="c"># 1) 导出 icon-1024.png（浏览器里对图标右键「存储为图片」，或截图导出）</span>
+<span class="c"># 2) 生成 iconset</span>
+mkdir -p PhotoNest.iconset
+for s in 16 32 128 256 512; do
+  sips -z $s $s icon-1024.png --out PhotoNest.iconset/icon_${s}x${s}.png
+  sips -z $((s*2)) $((s*2)) icon-1024.png --out PhotoNest.iconset/icon_${s}x${s}@2x.png
+done
+iconutil -c icns PhotoNest.iconset -o PhotoNest.icns
+
+<span class="c"># 3) Scripts/build-app.sh 里补两行</span>
+cp PhotoNest.icns "$APP/Contents/Resources/"
+<span class="c"># Info.plist 增加</span>
+<span class="c">&lt;key&gt;CFBundleIconFile&lt;/key&gt;&lt;string&gt;PhotoNest.icns&lt;/string&gt;</span></pre>
+  </section>
+
+  <p class="foot">已落地：母版 Scripts/icon.svg，产物 Scripts/PhotoNest.icns，build-app.sh 已带上 CFBundleIconFile。改图后按上面命令重新导出即可。</p>
+
+</div>
+
+<script>
+  // 小尺寸验证：克隆 hero 图标，按目标像素渲染
+  const hero = document.getElementById('icon-a-hero');
+  document.querySelectorAll('.sizes figure').forEach(function (fig) {
+    const size = Number(fig.dataset.size);
+    const slot = fig.querySelector('.slot');
+    const clone = hero.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.querySelectorAll('[id]').forEach(function (n) {
+      n.setAttribute('id', n.id + '-' + size);
+    });
+    // 同步渐变/裁剪引用，避免不同尺寸共用 id
+    clone.querySelectorAll('*').forEach(function (n) {
+      ['fill', 'stroke', 'clip-path', 'filter'].forEach(function (attr) {
+        const v = n.getAttribute(attr);
+        if (v && v.indexOf('url(#') === 0) {
+          const ref = v.slice(5, -1);
+          n.setAttribute(attr, 'url(#' + ref + '-' + size + ')');
+        }
+      });
+    });
+    clone.style.width = size + 'px';
+    clone.style.height = size + 'px';
+    clone.style.boxShadow = size >= 64 ? '0 10px 22px rgba(0,0,0,.45)' : 'none';
+    slot.appendChild(clone);
+  });
+</script>
+</body>
+</html>

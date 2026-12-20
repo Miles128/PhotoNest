@@ -1,116 +1,27 @@
 import SwiftUI
-import AppKit
 import PhotoNestCore
 
-/// 重复照片页签：内容完全一致、画面近乎相同、相似特征三层全库查重。
-/// 组内按分辨率、拍摄信息与画面质量给出保留建议，其余默认勾选，移入隔离区后可还原。
-struct DuplicateCleanupContent: View {
-    @Environment(AppState.self) private var state
+/// 重复照片的单组卡片：内容完全一致、画面近乎相同、画面相近三层查重结果；
+/// 默认保留系统建议那张，其余可勾选隔离；每张都能点「设为保留」切换保留对象。
+struct DuplicateGroupCard: View {
+    let group: DuplicateGroup
+    let index: Int
+    let keptID: Int64
+    let selected: Set<Int64>
+    let onToggle: (Int64) -> Void
+    let onSetKept: (Int64) -> Void
 
-    @State private var selected: Set<Int64> = []
-    @State private var didAutoSelect = false
+    private var keptItem: DuplicateItem {
+        group.items.first(where: { $0.id == keptID }) ?? group.best
+    }
+
+    /// 当前保留照片之外能回收的体积；用户切换保留张后跟着变。
+    private var reclaimableBytes: Int64 {
+        let kept = keptItem.id
+        return group.items.reduce(Int64(0)) { $0 + ($1.id == kept ? 0 : max(0, $1.asset.fileSize)) }
+    }
 
     var body: some View {
-        VStack(spacing: 0) {
-            toolbar
-            Divider()
-            content
-            Divider()
-            footer
-        }
-        .onAppear {
-            if !state.duplicateGroups.isEmpty { autoSelectExtras() }
-        }
-        .onChange(of: state.duplicateGroups.count) { _, count in
-            // 重新分组时列表先清空，这一步把「已自动勾选」重置，新结果出来后重新勾。
-            if count == 0 {
-                didAutoSelect = false
-            } else {
-                autoSelectExtras()
-            }
-        }
-    }
-
-    // MARK: - 顶栏
-
-    private var toolbar: some View {
-        HStack(spacing: 10) {
-            Text(thresholdSummary)
-                .font(AppFont.caption)
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-                .help("阈值在右上角滑块按钮或菜单「设置 › 清理与相似阈值」里修改；数值越小越严格")
-
-            if state.featurePendingCount > 0 {
-                Text("还有 \(state.featurePendingCount) 张未建相似特征，建立后可发现更多画面相近的照片")
-                    .font(AppFont.caption2)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-            }
-            Spacer(minLength: 8)
-            if !state.duplicateGroups.isEmpty {
-                Text(summaryText)
-                    .font(AppFont.caption)
-                    .foregroundStyle(.secondary)
-                    .monospacedDigit()
-            }
-        }
-        .padding(.horizontal, 18)
-        .padding(.vertical, 8)
-    }
-
-    private var thresholdSummary: String {
-        let thresholds = state.cleanupThresholds
-        let feature = String(format: "%.2f", thresholds.duplicateFeatureDistance)
-        let gray = Int(thresholds.duplicateGrayLimit.rounded())
-        return "查重阈值：指纹差异 ≤ \(thresholds.duplicateHamming)/64 · 灰度 ≤ \(gray) · 特征 ≤ \(feature)"
-    }
-
-    private var summaryText: String {
-        let bytes = state.duplicateGroups.reduce(Int64(0)) { $0 + $1.reclaimableBytes }
-        let count = state.duplicateGroups.count
-        return bytes > 0 ? "共 \(count) 组 · 可回收 \(Fmt.bytes(bytes))" : "共 \(count) 组"
-    }
-
-    // MARK: - 列表
-
-    @ViewBuilder
-    private var content: some View {
-        if let progress = state.duplicateProgress {
-            VStack(spacing: 10) {
-                if progress.total > 0 {
-                    ProgressView(value: progress.fraction)
-                        .frame(width: 240)
-                } else {
-                    ProgressView()
-                        .controlSize(.small)
-                }
-                Text(progress.total > 0
-                     ? "正在计算指纹与内容哈希 \(progress.done) / \(progress.total) 张"
-                     : "正在整理重复照片…")
-                    .font(AppFont.caption)
-                    .foregroundStyle(.secondary)
-                    .monospacedDigit()
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-        } else if state.duplicateGroups.isEmpty {
-            ContentUnavailableView("没有发现重复照片",
-                                   systemImage: "square.on.square",
-                                   description: Text("没有找到内容相同或画面近乎相同的照片。先在「智能分析 › 高级」里建立相似索引后再试，还能发现同一场景相隔较久的近似画面。"))
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-        } else {
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 12) {
-                    ForEach(Array(state.duplicateGroups.enumerated()), id: \.element.id) { index, group in
-                        groupCard(group, index: index + 1)
-                    }
-                }
-                .padding(16)
-            }
-        }
-    }
-
-    private func groupCard(_ group: DuplicateGroup, index: Int) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 Text("第 \(index) 组")
@@ -121,14 +32,16 @@ struct DuplicateCleanupContent: View {
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
                     .background(Color(nsColor: .controlBackgroundColor), in: Capsule())
-                Text(group.reclaimableBytes > 0
-                     ? "\(group.items.count) 张 · 可回收 \(Fmt.bytes(group.reclaimableBytes))"
+                Text(reclaimableBytes > 0
+                     ? "\(group.items.count) 张 · 可回收 \(Fmt.bytes(reclaimableBytes))"
                      : "\(group.items.count) 张")
                     .font(AppFont.caption)
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
                 Spacer()
-                Text("建议保留 \(group.best.asset.fileName)")
+                Text(keptItem.id == group.best.id
+                     ? "建议保留 \(keptItem.asset.fileName)"
+                     : "已改为保留 \(keptItem.asset.fileName)")
                     .font(AppFont.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -137,7 +50,7 @@ struct DuplicateCleanupContent: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(alignment: .top, spacing: 10) {
                     ForEach(group.items) { item in
-                        itemCard(item, isBest: item.id == group.best.id)
+                        itemCard(item, isKept: item.id == keptItem.id)
                     }
                 }
                 .padding(.vertical, 2)
@@ -148,27 +61,16 @@ struct DuplicateCleanupContent: View {
                     in: RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
 
-    private func itemCard(_ item: DuplicateItem, isBest: Bool) -> some View {
+    private func itemCard(_ item: DuplicateItem, isKept: Bool) -> some View {
         let isOn = selected.contains(item.id)
         return Button {
-            toggle(item.id)
+            onToggle(item.id)
         } label: {
             VStack(alignment: .leading, spacing: 5) {
                 AssetThumb(asset: item.asset)
                     .frame(width: 132, height: 96)
-                    .overlay(alignment: .topLeading) {
-                        if isBest {
-                            Text("保留")
-                                .font(AppFont.caption2.weight(.semibold))
-                                .foregroundStyle(.white)
-                                .padding(.horizontal, 6)
-                                .padding(.vertical, 2)
-                                .background(Color.green, in: Capsule())
-                                .padding(6)
-                        }
-                    }
                     .overlay(alignment: .topTrailing) {
-                        if !isBest {
+                        if !isKept {
                             Image(systemName: isOn ? "checkmark.circle.fill" : "circle")
                                 .font(AppFont.headline)
                                 .foregroundStyle(isOn ? Color.accentColor : Color.white.opacity(0.92))
@@ -181,9 +83,9 @@ struct DuplicateCleanupContent: View {
                     .lineLimit(1)
                     .truncationMode(.middle)
                     .frame(width: 132, alignment: .leading)
-                Text(item.reason)
+                Text(reasonText(item, isKept: isKept))
                     .font(AppFont.caption2)
-                    .foregroundStyle(isBest ? Color.green : Color.secondary)
+                    .foregroundStyle(isKept ? Color.green : Color.secondary)
                     .lineLimit(1)
                     .frame(width: 132, alignment: .leading)
                 Text(item.detail)
@@ -193,57 +95,55 @@ struct DuplicateCleanupContent: View {
                     .frame(width: 132, alignment: .leading)
             }
             .padding(7)
-            .background(isBest ? Color.green.opacity(0.08) : Color.clear,
+            .background(isKept ? Color.green.opacity(0.08) : Color.clear,
                         in: RoundedRectangle(cornerRadius: 8, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .strokeBorder(isBest ? Color.green.opacity(0.6)
+                    .strokeBorder(isKept ? Color.green.opacity(0.6)
                                          : (isOn ? Color.accentColor : Color.clear),
-                                  lineWidth: isBest || isOn ? 2 : 0)
+                                  lineWidth: isKept || isOn ? 2 : 0)
             }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(isBest)
-        .help(isBest ? "这一组建议保留这张" : "\(item.reason)\n\(item.detail)\n\(item.asset.path)")
-    }
-
-    // MARK: - 底部
-
-    private var footer: some View {
-        CleanupActionFooter(selectedAssets: selectedAssets,
-                            selectAllTitle: "选中每组其余",
-                            selectAllDisabled: state.duplicateGroups.isEmpty || state.duplicateProgress != nil,
-                            onSelectAll: { selectExtras() },
-                            onClearSelection: { selected.removeAll() },
-                            onRemainingAfterRemoval: { selected = $0 }) {
-            EmptyView()
+        .disabled(isKept)
+        .overlay(alignment: .topLeading) {
+            if isKept {
+                Text("保留")
+                    .font(AppFont.caption2.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(Color.green, in: Capsule())
+                    .padding(13)
+                    .allowsHitTesting(false)
+            } else {
+                Button {
+                    onSetKept(item.id)
+                } label: {
+                    Text("设为保留")
+                        .font(AppFont.caption2.weight(.semibold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(Color.black.opacity(0.6), in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .padding(13)
+                .help("改为保留这张，同组其余照片会改为勾选")
+            }
         }
+        .help(isKept ? "这一组当前保留这张"
+              : "\(reasonText(item, isKept: false))\n\(item.detail)\n\(item.asset.path)")
     }
 
-    private var selectedAssets: [PhotoAsset] {
-        state.duplicateGroups.flatMap(\.items)
-            .filter { selected.contains($0.id) }
-            .map(\.asset)
-    }
-
-    // MARK: - 动作
-
-    private func toggle(_ id: Int64) {
-        if selected.contains(id) { selected.remove(id) } else { selected.insert(id) }
-    }
-
-    /// 分组结果出来后默认把「完全重复 / 画面近乎相同」组的非最佳勾上；
-    /// 仅凭相似特征合并的「画面相近」组只给推荐，不代为勾选，避免误删同场活动的不同瞬间。
-    private func autoSelectExtras() {
-        guard !didAutoSelect, !state.duplicateGroups.isEmpty, state.duplicateProgress == nil else { return }
-        didAutoSelect = true
-        selected = Set(state.duplicateGroups
-            .filter { $0.match != .scene }
-            .flatMap { $0.others.map(\.id) })
-    }
-
-    private func selectExtras() {
-        selected = Set(state.duplicateGroups.flatMap { $0.others.map(\.id) })
+    private func reasonText(_ item: DuplicateItem, isKept: Bool) -> String {
+        if isKept {
+            return item.id == group.best.id ? item.reason : "手动选定保留"
+        }
+        if item.id == group.best.id {
+            return "系统原建议保留"
+        }
+        return item.reason
     }
 }

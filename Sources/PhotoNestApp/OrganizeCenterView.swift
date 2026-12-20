@@ -16,7 +16,7 @@ enum OrganizeCenterTab: String, CaseIterable, Identifiable {
         case .waste:
             return "判据全部在本地计算，命中原因逐张列出。本地文件移入隔离区只是换个目录，不会删除，事后可以还原；图库照片会同时从系统「照片」删除并同步 iCloud，不可在 App 内还原。"
         case .similarity:
-            return "连拍与重复都是找相似照片并给出保留建议：连拍看拍摄时间邻近与画面特征，重复看内容哈希、画面指纹与相似特征；默认勾选其余照片，移入隔离区后可随时还原。"
+            return "连拍与重复合并显示：连拍看拍摄时间邻近与画面特征，重复看内容哈希、画面指纹与相似特征；默认勾选其余照片，也可为每组手动切换保留对象，移入隔离区后可随时还原。"
         case .screenshots:
             return "自动把截图里的取件码、快递单号、二维码和聊天记录归类，点一下即可复制；勾选不需要的截图可移入隔离区，本地文件可还原。"
         case .culling:
@@ -98,17 +98,12 @@ struct OrganizeCenterView: View {
     }
 
     private var similarityProgressActive: Bool {
-        state.similarityMode == .burst
-            ? state.burstProgress != nil
-            : state.duplicateProgress != nil
+        state.burstProgress != nil || state.duplicateProgress != nil
     }
 
     private func regroupSimilarity() {
-        if state.similarityMode == .burst {
-            state.startBurstDetection()
-        } else {
-            state.startDuplicateDetection()
-        }
+        state.startBurstDetection()
+        state.startDuplicateDetection()
     }
 
     @ViewBuilder

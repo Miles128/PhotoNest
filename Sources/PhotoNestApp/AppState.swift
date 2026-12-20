@@ -318,8 +318,6 @@ final class AppState {
     var quarantineSummary: QuarantineSummary?
     /// 清理中心当前页签；nil 表示面板未打开。
     var organizeTab: OrganizeCenterTab?
-    /// 「相似与重复」页签内部当前看的是连拍还是重复。
-    var similarityMode: SimilarityMode = .burst
     /// 人物管理弹窗是否打开（从侧栏「管理人物」或菜单进入）。
     var isPeopleManagerPresented = false
     /// 问答是否已经保存过配置；没配置时菜单里不显示「问照片库」。
@@ -995,7 +993,7 @@ final class AppState {
                 burstGroups = []
                 burstSignature = nil
                 // 面板正开着时重新分组，不让用户盯着空列表。
-                if organizeTab == .similarity, similarityMode == .burst,
+                if organizeTab == .similarity,
                    !isScanning, !isAnalyzing {
                     startBurstDetection()
                 }
@@ -1024,7 +1022,7 @@ final class AppState {
             if !reused {
                 duplicateGroups = []
                 duplicateSignature = nil
-                if organizeTab == .similarity, similarityMode == .duplicate,
+                if organizeTab == .similarity,
                    !isScanning, !isAnalyzing {
                     startDuplicateDetection()
                 }
